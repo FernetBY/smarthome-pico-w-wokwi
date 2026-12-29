@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-pi-pico-w",
+      "id": "pico",
+      "top": 0,
+      "left": 0,
+      "attrs": { "env": "micropython-20260406-v1.28.0" }
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": -131.26,
+      "left": 125.03,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -134.1, "left": -111, "attrs": {} },
+    { "type": "wokwi-membrane-keypad", "id": "keypad1", "top": -11.6, "left": 168.8, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 236.4,
+      "left": -226.6,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 236.4,
+      "left": -169,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led3",
+      "top": 236.4,
+      "left": -111.4,
+      "attrs": { "color": "yellow" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 98.4,
+      "left": -209.4,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": 22.4,
+      "left": -239.2,
+      "attrs": {}
+    },
+    { "type": "wokwi-servo", "id": "servo1", "top": 372.4, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 275,
+      "left": 28.8,
+      "attrs": { "color": "green", "xray": "1" }
+    }
+  ],
+  "connections": [
+    [ "oled1:SDA", "pico:GP4", "green", [ "v-19.2", "h-201.53", "v201.6" ] ],
+    [ "oled1:SCL", "pico:GP5", "green", [ "v-9.6", "h-201.3", "v211.2" ] ],
+    [ "keypad1:R1", "pico:GP16", "green", [ "v0", "h-105.6", "v-297.6" ] ],
+    [ "keypad1:R2", "pico:GP17", "green", [ "v9.6", "h-125.2", "v-153.6" ] ],
+    [ "keypad1:R3", "pico:GP18", "green", [ "v19.2", "h-144.3", "v-172.8" ] ],
+    [ "keypad1:R4", "pico:GP19", "green", [ "v28.8", "h-163.4", "v-201.6" ] ],
+    [ "keypad1:C1", "pico:GP20", "green", [ "v38.4", "h-182.5", "v-220.8" ] ],
+    [ "keypad1:C2", "pico:GP21", "green", [ "v48", "h-201.6", "v-230.4" ] ],
+    [ "keypad1:C3", "pico:GP22", "green", [ "v57.6", "h-220.95", "v-259.2" ] ],
+    [ "oled1:VCC", "pico:3V3", "red", [ "v0", "h-76.65", "v172.8" ] ],
+    [ "oled1:GND", "pico:GND.8", "black", [ "v-28.8", "h-57.6", "v192" ] ],
+    [ "dht1:VCC", "pico:3V3", "red", [ "v9.6", "h182.4", "v57.6" ] ],
+    [ "dht1:SDA", "pico:GP3", "green", [ "v19.2", "h57.7", "v38.4" ] ],
+    [ "dht1:GND", "pico:GND.1", "black", [ "v0", "h28.8", "v57.6" ] ],
+    [ "ldr1:VCC", "pico:3V3", "red", [ "h19.2", "v-67.2", "h163.2", "v76.8" ] ],
+    [ "ldr1:GND", "pico:GND.2", "black", [ "h28.8", "v-0.4" ] ],
+    [ "ldr1:AO", "pico:GP26", "green", [ "h19.2", "v28.1" ] ],
+    [ "servo1:PWM", "pico:GP15", "green", [ "h-9.6", "v-249.4" ] ],
+    [ "servo1:V+", "pico:VBUS", "red", [ "h-19.2", "v-220.7", "h144", "v-201.6" ] ],
+    [ "servo1:GND", "pico:GND.4", "black", [ "h-28.8", "v-172.8" ] ],
+    [ "led1:A", "pico:GP11", "green", [ "v28.8", "h163.2", "v-163.2" ] ],
+    [ "led2:A", "pico:GP12", "green", [ "v19.2", "h96", "v-134.4" ] ],
+    [ "led3:A", "pico:GP13", "green", [ "v9.6", "h28.8", "v-124.8" ] ],
+    [ "led1:C", "led2:C", "green", [ "v0" ] ],
+    [ "led2:C", "led3:C", "green", [ "v0" ] ],
+    [ "led3:C", "pico:GND.3", "green", [ "v9.6", "h-18.8", "v-153.6" ] ],
+    [ "bz1:1", "pico:GP2", "green", [ "v9.6", "h153.6", "v-153.6" ] ],
+    [ "bz1:2", "pico:GND.2", "green", [ "v0", "h105.2", "v-76.8" ] ],
+    [ "btn1:1.l", "pico:GP14", "green", [ "h-9.6", "v-105.6" ] ],
+    [ "btn1:2.l", "pico:3V3", "green", [ "h0", "v-86.2", "h67.2", "v-163.2" ] ],
+    [ "keypad1:C4", "pico:GP6", "green", [ "v-9.6", "h-173.1", "v-230.4" ] ]
+  ],
+  "dependencies": {}
+}
