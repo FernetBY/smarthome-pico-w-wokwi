@@ -1,6 +1,6 @@
 # SmartHome-Pico-W-Wokwi
 
-哈尔滨工程大学《创新认知与实践（二）》综合设计 —— 基于 Raspberry Pi Pico W 的智能家居监控与安防系统（Wokwi 仿真）。
+哈尔滨工程大学《创新认知与实践（一）》综合设计 —— 基于 Raspberry Pi Pico W 的智能家居监控与安防系统（Wokwi 仿真）。
 
 ## 功能
 
